@@ -1,0 +1,133 @@
+{
+  "name": "next-intl-key-sorter",
+  "displayName": "next-intl Key Sorter",
+  "description": "Sort next-intl JSON translation keys recursively in alphabetical order.",
+  "version": "0.1.0",
+  "publisher": "221-BakerScript",
+  "author": "William Louis-Louisy",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:nextIntlKeySorter.sortCurrentFile",
+    "onCommand:nextIntlKeySorter.sortAllTranslationFiles"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nextIntlKeySorter.sortCurrentFile",
+        "title": "next-intl: Sort Current Translation File"
+      },
+      {
+        "command": "nextIntlKeySorter.sortAllTranslationFiles",
+        "title": "next-intl: Sort All Translation Files"
+      }
+    ],
+    "configuration": {
+      "title": "next-intl Key Sorter",
+      "properties": {
+        "nextIntlKeySorter.localesGlob": {
+          "type": "string",
+          "default": "{messages,locales,src/messages,src/locales,src/i18n}/**/*.json",
+          "description": "Glob used to find next-intl translation JSON files."
+        },
+        "nextIntlKeySorter.excludeGlob": {
+          "type": "string",
+          "default": "**/{node_modules,.next,out,dist,build,coverage}/**",
+          "description": "Glob used to exclude folders while searching translation JSON files."
+        },
+        "nextIntlKeySorter.indentSize": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Number of spaces used when rewriting JSON files."
+        },
+        "nextIntlKeySorter.finalNewline": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add a final newline after the formatted JSON output."
+        },
+        "nextIntlKeySorter.caseSensitive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sort keys with case sensitivity enabled."
+        },
+        "nextIntlKeySorter.numeric": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use natural numeric ordering, e.g. item2 before item10."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "nextIntlKeySorter.sortCurrentFile",
+          "when": "resourceExtname == .json",
+          "group": "navigation@50"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "nextIntlKeySorter.sortCurrentFile",
+          "when": "resourceExtname == .json",
+          "group": "navigation@50"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "pricing": "Free",
+  "preview": true,
+  "keywords": [
+    "next-intl",
+    "nextjs",
+    "next.js",
+    "i18n",
+    "internationalization",
+    "translations",
+    "json",
+    "sort",
+    "keys",
+    "formatter",
+    "localization",
+    "locales"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "This extension needs to read and write JSON translation files in the current workspace."
+    }
+  }
+}

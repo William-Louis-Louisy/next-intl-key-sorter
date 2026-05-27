@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+src/**
+**/*.map
+**/*.ts
+**/*.test.*
+tsconfig.json
+vitest.config.*
+node_modules/**
+.git/**
+.gitignore
+npm-debug.log
+.DS_Store
