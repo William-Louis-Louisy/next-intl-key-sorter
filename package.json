@@ -15,7 +15,8 @@
   ],
   "activationEvents": [
     "onCommand:nextIntlKeySorter.sortCurrentFile",
-    "onCommand:nextIntlKeySorter.sortAllTranslationFiles"
+    "onCommand:nextIntlKeySorter.sortAllTranslationFiles",
+    "onLanguage:json"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -27,6 +28,14 @@
       {
         "command": "nextIntlKeySorter.sortAllTranslationFiles",
         "title": "next-intl: Sort All Translation Files"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "nextIntlKeySorter.sortCurrentFile",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus && resourceExtname == .json"
       }
     ],
     "configuration": {
@@ -63,6 +72,11 @@
           "type": "boolean",
           "default": true,
           "description": "Use natural numeric ordering, e.g. item2 before item10."
+        },
+        "nextIntlKeySorter.formatterEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable next-intl Key Sorter as a VS Code document formatter for matching JSON translation files."
         }
       }
     },
@@ -83,6 +97,14 @@
       ]
     }
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/William-Louis-Louisy/next-intl-key-sorter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/William-Louis-Louisy/next-intl-key-sorter/issues"
+  },
+  "homepage": "https://github.com/William-Louis-Louisy/next-intl-key-sorter#readme",
   "scripts": {
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
@@ -129,5 +151,8 @@
       "supported": false,
       "description": "This extension needs to read and write JSON translation files in the current workspace."
     }
+  },
+  "dependencies": {
+    "minimatch": "^10.2.5"
   }
 }
