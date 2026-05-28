@@ -2,7 +2,7 @@
   "name": "next-intl-key-sorter",
   "displayName": "next-intl Key Sorter",
   "description": "Sort next-intl JSON translation keys recursively in alphabetical order.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "221-BakerScript",
   "author": "William Louis-Louisy",
   "license": "SEE LICENSE IN LICENSE",
